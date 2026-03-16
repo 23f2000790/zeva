@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZEVA – A Soulful Gift to Your Body</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">ZEVA</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#ingredients">Ingredients</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact" class="nav-cta">Order Now</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about" class="mob-link">About</a>
+      <a href="#ingredients" class="mob-link">Ingredients</a>
+      <a href="#benefits" class="mob-link">Benefits</a>
+      <a href="#testimonials" class="mob-link">Reviews</a>
+      <a href="#contact" class="mob-link mob-cta">Order Now</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg-orb orb1"></div>
+    <div class="hero-bg-orb orb2"></div>
+    <div class="grain"></div>
+
+    <div class="hero-content">
+      <div class="hero-text reveal">
+        <span class="hero-eyebrow">Natural Protein Smoothie</span>
+        <h1 class="hero-headline">
+          A Soulful<br/>
+          <em>Gift to</em><br/>
+          Your Body.
+        </h1>
+        <p class="hero-sub">34g of plant-powered protein. Zero added sugar. Crafted from whole, real ingredients — in every sip.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Order Now</a>
+          <a href="#about" class="btn-ghost">Our Story ↓</a>
+        </div>
+        <div class="hero-tags">
+          <span class="tag">🌿 No Added Sugar</span>
+          <span class="tag">💪 34g Protein</span>
+          <span class="tag">🍌 Natural Ingredients</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal-right">
+        <div class="bottle-glow"></div>
+        <div class="bottle-wrap">
+          <img src="images/img2.png" alt="ZEVA Protein Smoothie bottle" class="bottle-img" />
+        </div>
+        <div class="float-badge badge1">34g<br/><small>Protein</small></div>
+        <div class="float-badge badge2">No<br/><small>Added Sugar</small></div>
+        <div class="float-badge badge3">200ml<br/><small>Bottle</small></div>
+        
+        <!-- Ingredient highlights on the right -->
+        <div class="hero-ingredients-highlight">
+          <div class="ing-highlight">
+            <span class="ing-highlight-icon">🥜</span>
+            <span class="ing-highlight-text">Peanut Butter</span>
+          </div>
+          <div class="ing-highlight">
+            <span class="ing-highlight-icon">🌾</span>
+            <span class="ing-highlight-text">Oats</span>
+          </div>
+          <div class="ing-highlight">
+            <span class="ing-highlight-icon">🫘</span>
+            <span class="ing-highlight-text">Sattu</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-nutrition-strip">
+        <div class="hn-item">
+          <span class="hn-val">34g</span>
+          <span class="hn-label">Protein</span>
+        </div>
+        <div class="hn-divider"></div>
+        <div class="hn-item">
+          <span class="hn-val">0g</span>
+          <span class="hn-label">Added Sugar</span>
+        </div>
+        <div class="hn-divider"></div>
+        <div class="hn-item">
+          <span class="hn-val">200ml</span>
+          <span class="hn-label">Per Bottle</span>
+        </div>
+        <div class="hn-divider"></div>
+        <div class="hn-item">
+          <span class="hn-val">7</span>
+          <span class="hn-label">Ingredients</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STAT STRIP -->
+  <section class="stat-strip">
+    <div class="stat-inner">
+      <div class="stat-item reveal-up">
+        <span class="stat-num">34g</span>
+        <span class="stat-label">Protein Per Bottle</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item reveal-up" style="animation-delay:.1s">
+        <span class="stat-num">0g</span>
+        <span class="stat-label">Added Sugar</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item reveal-up" style="animation-delay:.2s">
+        <span class="stat-num">7</span>
+        <span class="stat-label">Natural Ingredients</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item reveal-up" style="animation-delay:.3s">
+        <span class="stat-num">200ml</span>
+        <span class="stat-label">Perfect Serving Size</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="about-inner">
+      <div class="about-img-col reveal">
+        <div class="about-img-wrap">
+          <img src="images/img1.png" alt="ZEVA bottle on table" class="about-bottle" />
+          <div class="about-img-deco"></div>
+        </div>
+      </div>
+      <div class="about-text-col reveal-right">
+        <span class="section-eyebrow">Our Story</span>
+        <h2 class="section-heading">Nourishment<br/><em>the way nature<br/>intended it.</em></h2>
+        <p class="about-body">ZEVA was born from a simple belief — that nutrition shouldn't be a compromise. In a world of synthetic supplements and sugar-laden beverages, we wanted to create something different.</p>
+        <p class="about-body">Every bottle of ZEVA is crafted from whole, recognisable ingredients — bananas, peanut butter, oats, sattu, honey, cashews, and almonds. No lab-made isolates. No artificial sweeteners. Just real food, in its most nourishing form.</p>
+        <div class="about-pill-row">
+          <span class="pill">Meal Replacement</span>
+          <span class="pill">Post-Workout Fuel</span>
+          <span class="pill">On-the-go Nutrition</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INGREDIENTS -->
+  <section id="ingredients" class="ingredients">
+    <div class="section-header reveal-up">
+      <span class="section-eyebrow">What's Inside</span>
+      <h2 class="section-heading">Every ingredient<br/><em>earns its place.</em></h2>
+      <p class="section-sub">We use only real, whole-food ingredients. Nothing you can't pronounce. Nothing you wouldn't find in your kitchen.</p>
+    </div>
+
+    <div class="ingredients-grid">
+      <div class="ing-card reveal-up" style="animation-delay:0s">
+        <div class="ing-emoji">🍌</div>
+        <h3 class="ing-name">Banana</h3>
+        <p class="ing-desc">Natural sugars for quick energy, potassium for muscle recovery, and a creamy base that ties it all together.</p>
+      </div>
+      <div class="ing-card reveal-up" style="animation-delay:.08s">
+        <div class="ing-emoji">🥜</div>
+        <h3 class="ing-name">Peanut Butter</h3>
+        <p class="ing-desc">A rich source of healthy fats and protein. Adds depth, satiety, and that irresistible nuttiness.</p>
+      </div>
+      <div class="ing-card reveal-up" style="animation-delay:.16s">
+        <div class="ing-emoji">🌾</div>
+        <h3 class="ing-name">Oats</h3>
+        <p class="ing-desc">Complex carbohydrates for sustained energy. Keeps you full longer — no mid-morning crash.</p>
+      </div>
+      <div class="ing-card reveal-up" style="animation-delay:.24s">
+        <div class="ing-emoji">🫘</div>
+        <h3 class="ing-name">Sattu</h3>
+        <p class="ing-desc">Ancient Indian superfood. Dense in plant protein, fibre, and minerals. The secret weapon in ZEVA's formula.</p>
+      </div>
+      <div class="ing-card reveal-up" style="animation-delay:.32s">
+        <div class="ing-emoji">🍯</div>
+        <h3 class="ing-name">Honey</h3>
+        <p class="ing-desc">Nature's sweetener. Adds a gentle sweetness with antioxidants — no refined sugar needed.</p>
+      </div>
+      <div class="ing-card reveal-up" style="animation-delay:.40s">
+        <div class="ing-emoji ing-image"><img src="images/cashews.png" alt="Cashews" /></div>
+        <h3 class="ing-name">Cashews</h3>
+        <p class="ing-desc">Creamy texture, healthy fats, and micronutrients that support brain and heart health.</p>
+      </div>
+      <div class="ing-card reveal-up" style="animation-delay:.48s">
+        <div class="ing-emoji ing-image"><img src="images/almonds.png" alt="Almonds" /></div>
+        <h3 class="ing-name">Almonds</h3>
+        <p class="ing-desc">Packed with Vitamin E, magnesium, and protein. The nutritional backbone of every bottle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS / USE CASES -->
+  <section id="benefits" class="benefits">
+    <div class="section-header reveal-up">
+      <span class="section-eyebrow">Who It's For</span>
+      <h2 class="section-heading">Built for<br/><em>how you live.</em></h2>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="ben-card reveal-up" style="animation-delay:0s">
+        <div class="ben-icon">☀️</div>
+        <h3 class="ben-title">The Early Riser</h3>
+        <p class="ben-body">Start your morning with 34g of protein and natural energy — no cooking, no fuss. ZEVA is your 60-second breakfast.</p>
+        <ul class="ben-list">
+          <li>Quick morning routine</li>
+          <li>Sustained energy till lunch</li>
+          <li>No sugar crash</li>
+        </ul>
+      </div>
+      <div class="ben-card ben-card--featured reveal-up" style="animation-delay:.1s">
+        <div class="ben-icon">💼</div>
+        <h3 class="ben-title">The Busy Professional</h3>
+        <p class="ben-body">When back-to-back meetings don't leave time for lunch, ZEVA steps in as a complete, satisfying meal replacement.</p>
+        <ul class="ben-list">
+          <li>Meal replacement option</li>
+          <li>Keeps you full for hours</li>
+          <li>Pocket-sized convenience</li>
+        </ul>
+        <span class="ben-badge">Most Popular</span>
+      </div>
+      <div class="ben-card reveal-up" style="animation-delay:.2s">
+        <div class="ben-icon">🏋️</div>
+        <h3 class="ben-title">The Fitness Enthusiast</h3>
+        <p class="ben-body">Post-workout recovery fuelled by real food. 34g of natural protein to repair and rebuild — without the artificial aftertaste.</p>
+        <ul class="ben-list">
+          <li>Post-workout recovery</li>
+          <li>Clean protein source</li>
+          <li>No artificial additives</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonials">
+    <div class="section-header reveal-up">
+      <span class="section-eyebrow">Real People, Real Results</span>
+      <h2 class="section-heading">What our<br/><em>community says.</em></h2>
+    </div>
+
+    <div class="testi-track-wrap">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"I've tried so many protein drinks and they all taste like chalk. ZEVA actually tastes like a real smoothie. I have one every morning now."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">AS</div>
+            <div>
+              <strong>Ananya S.</strong>
+              <span>Marketing Professional, Mumbai</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"As someone who goes to the gym 5 days a week, I needed a clean post-workout option. ZEVA's ingredient list is exactly what I was looking for — no junk."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">RK</div>
+            <div>
+              <strong>Rahul K.</strong>
+              <span>Fitness Coach, Ahmedabad</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Skip breakfast? Not anymore. ZEVA takes 10 seconds and keeps me energised through my 9am calls. The sattu is a brilliant touch."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">PJ</div>
+            <div>
+              <strong>Pooja J.</strong>
+              <span>Software Engineer, Pune</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"Love that there's no added sugar. I'm very careful about what I put in my body and ZEVA ticks every single box. Ordering again for sure."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MV</div>
+            <div>
+              <strong>Mihir V.</strong>
+              <span>Nutritionist, Rajkot</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-quote">"The peanut butter and almond flavour is so satisfying. It genuinely keeps me full for hours. I've replaced two meals a week with ZEVA."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">NK</div>
+            <div>
+              <strong>Neha K.</strong>
+              <span>Yoga Instructor, Surat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-nav">
+        <button class="testi-arrow" id="testiPrev" aria-label="Previous">←</button>
+        <div class="testi-dots" id="testiDots"></div>
+        <button class="testi-arrow" id="testiNext" aria-label="Next">→</button>
+      </div>
+    </div>
+  </section>
+
+<!-- PRICING -->
+  <section id="pricing" class="pricing">
+    <div class="section-header reveal-up">
+      <span class="section-eyebrow">Our Flavours</span>
+      <h2 class="section-heading">Choose your<br/><em>favourite blend.</em></h2>
+      <p class="section-sub">Two distinct flavours, one promise — real ingredients, real nutrition, zero compromise.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="pricing-card reveal-up" style="animation-delay:0s">
+        <div class="pricing-img-wrap">
+          <div class="pricing-flavour-bg" style="background: linear-gradient(135deg, #F5EDD8 0%, #E8D5A0 100%);"></div>
+          <img src="images/img1.png" alt="Banana Peanut Butter smoothie" class="pricing-bottle" />
+        </div>
+        <div class="pricing-body">
+          <span class="pricing-tag">Fan Favourite</span>
+          <h3 class="pricing-name">Banana Peanut Butter</h3>
+          <p class="pricing-desc">Creamy banana meets rich peanut butter — a naturally sweet, protein-dense blend that tastes as good as it fuels.</p>
+          <div class="pricing-ingredients">
+            <span>🍌 Banana</span>
+            <span>🥜 Peanut Butter</span>
+            <span>🌾 Oats</span>
+            <span>🫘 Sattu</span>
+          </div>
+          <div class="pricing-footer">
+            <div class="pricing-price">
+              <span class="price-amount">₹120</span>
+              <span class="price-unit">/ 200ml bottle</span>
+            </div>
+            <a href="#contact" class="btn-primary">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-card pricing-card--dark reveal-up" style="animation-delay:0.12s">
+        <div class="pricing-img-wrap">
+          <div class="pricing-flavour-bg" style="background: linear-gradient(135deg, #3B2218 0%, #5C3020 100%);"></div>
+          <img src="images/img2.png" alt="Dark Chocolate Walnut smoothie" class="pricing-bottle" />
+        </div>
+        <div class="pricing-body">
+          <span class="pricing-tag pricing-tag--new">New Flavour</span>
+          <h3 class="pricing-name">Dark Chocolate Walnut</h3>
+          <p class="pricing-desc">Bold dark cocoa with earthy walnuts — an indulgent yet guilt-free blend packed with antioxidants and natural energy.</p>
+          <div class="pricing-ingredients">
+            <span>🍫 Dark Cocoa</span>
+            <span>🌰 Walnuts</span>
+            <span>🌾 Oats</span>
+            <span>🫘 Sattu</span>
+          </div>
+          <div class="pricing-footer">
+            <div class="pricing-price">
+              <span class="price-amount">₹140</span>
+              <span class="price-unit">/ 200ml bottle</span>
+            </div>
+            <a href="#contact" class="btn-primary">Order Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHATSAPP CTA -->
+  <section class="whatsapp-section reveal-up">
+    <div class="wa-inner">
+      <div class="wa-text">
+        <span class="section-eyebrow">Join the Community</span>
+        <h2 class="wa-heading">Be the first to<br/><em>know everything.</em></h2>
+        <p class="wa-body">New flavours, exclusive offers, nutrition tips, and community stories — all in one WhatsApp group. Join hundreds of ZEVA members living healthier every day.</p>
+      </div>
+      <a href="https://chat.whatsapp.com/EvDwGL30fZF5SPZOKGWeSD" target="_blank" rel="noopener" class="wa-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Join WhatsApp Community
+      </a>
+    </div>
+    <div class="wa-deco"></div>
+  </section>
+
+  <!-- CONTACT / ORDER -->
+  <section id="contact" class="contact">
+    <div class="section-header reveal-up">
+      <span class="section-eyebrow">Get Your ZEVA</span>
+      <h2 class="section-heading">Ready to<br/><em>feel the difference?</em></h2>
+      <p class="section-sub">Drop us a message to place your order or learn more about ZEVA. We'll get back to you within a few hours.</p>
+    </div>
+
+    <div class="contact-wrap reveal-up">
+      <div class="contact-form-col">
+        <div class="contact-field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="e.g. Priya Sharma" />
+        </div>
+        <div class="contact-field">
+          <label for="phone">WhatsApp / Phone</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="contact-field">
+          <label for="qty">How many bottles?</label>
+          <select id="qty">
+            <option value="">Select quantity</option>
+            <option value="1">1 bottle – Trial pack</option>
+            <option value="6">6 bottles – Weekly pack</option>
+            <option value="12">12 bottles – Fortnight pack</option>
+            <option value="30">30 bottles – Monthly pack</option>
+          </select>
+        </div>
+        <div class="contact-field">
+          <label for="message">Anything else?</label>
+          <textarea id="message" rows="3" placeholder="Any dietary questions, delivery details, etc."></textarea>
+        </div>
+        <button class="btn-primary full" id="orderBtn">Send Enquiry</button>
+        <p class="form-note">We'll reply on WhatsApp within a few hours.</p>
+      </div>
+
+      <div class="contact-info-col">
+        <div class="contact-info-card">
+          <h3>Why ZEVA?</h3>
+          <ul class="contact-reasons">
+            <li><span class="cr-icon">✓</span> 34g natural protein per bottle</li>
+            <li><span class="cr-icon">✓</span> Zero added sugar — ever</li>
+            <li><span class="cr-icon">✓</span> Real whole-food ingredients</li>
+            <li><span class="cr-icon">✓</span> Meal replacement approved</li>
+            <li><span class="cr-icon">✓</span> Perfect post-workout fuel</li>
+            <li><span class="cr-icon">✓</span> Crafted for Indian lifestyles</li>
+          </ul>
+          <div class="contact-divider"></div>
+          <p class="contact-tagline">"A soulful gift to your body."</p>
+          <a href="https://chat.whatsapp.com/EvDwGL30fZF5SPZOKGWeSD" target="_blank" rel="noopener" class="wa-btn-small">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">ZEVA</span>
+        <p class="footer-tagline">A soulful gift to your body.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#ingredients">Ingredients</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Order</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://chat.whatsapp.com/EvDwGL30fZF5SPZOKGWeSD" target="_blank" rel="noopener" class="social-link">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ZEVA Protein Smoothie. All rights reserved. Made with love in India 🇮🇳</p>
+    </div>
+  </footer>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-icon">✓</div>
+      <h3 class="modal-title">Enquiry Sent!</h3>
+      <p class="modal-body">Thanks for reaching out. We'll reply on WhatsApp within a few hours. Meanwhile, join our community for updates!</p>
+      <a href="https://chat.whatsapp.com/EvDwGL30fZF5SPZOKGWeSD" target="_blank" rel="noopener" class="btn-primary" style="margin-top:1rem">Join WhatsApp Community</a>
+      <button class="modal-close" id="modalClose">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

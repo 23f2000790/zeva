@@ -1,0 +1,1455 @@
+/* ============================================================
+   ZEVA – Protein Smoothie Brand Website
+   Design: Botanical-Luxury / Warm Earthy Wellness
+   Fonts: Cormorant Garant (serif display) + DM Sans (body)
+   ============================================================ */
+
+/* ── RESET & BASE ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Core Palette */
+  --bg:           #F7F3EA;
+  --bg-warm:      #EDE4CC;
+  --bg-deep:      #E4D8BE;
+--green:        #2A3240;
+--green-mid:    #C4843A;
+  --green-light:  #5A7A3A;
+  --gold:         #B8883A;
+  --gold-light:   #D4A85C;
+  --brown:        #7A4828;
+  --cream:        #F0E6C8;
+  --cream-dark:   #DDD0B0;
+  --white:        #FFFEF9;
+
+  /* Text */
+  --text:         #1A1A12;
+  --text-muted:   #6B6548;
+  --text-light:   #9E9070;
+
+  /* UI */
+  --radius:       12px;
+  --radius-lg:    24px;
+  --shadow:       0 4px 32px rgba(43, 62, 27, 0.10);
+  --shadow-md:    0 8px 48px rgba(43, 62, 27, 0.14);
+  --shadow-lg:    0 16px 64px rgba(43, 62, 27, 0.18);
+  --transition:   0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Grain overlay on hero */
+.grain {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* Rounded borders for all images */
+img, .bottle-img, .about-bottle, .pricing-bottle, .ing-emoji.ing-image img {
+  border-radius: 24px;
+}
+
+/* ── TYPOGRAPHY ─────────────────────────────────────────────── */
+.section-eyebrow {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.section-heading {
+  font-family: 'Cormorant Garant', serif;
+  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--green);
+  margin-bottom: 1.25rem;
+}
+
+.section-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brown);
+}
+
+.section-sub {
+  font-size: 1.025rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  line-height: 1.75;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.section-header .section-sub { margin: 0 auto; }
+
+/* ── BUTTONS ────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--green);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.875rem 2rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--green-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(43, 62, 27, 0.25);
+}
+.btn-primary.full { width: 100%; justify-content: center; font-size: 1rem; padding: 1rem 2rem; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding: 0.875rem 1.25rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--cream-dark);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-ghost:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(43, 62, 27, 0.04);
+}
+
+/* ── NAV ────────────────────────────────────────────────────── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  transition: var(--transition);
+  padding: 0 1.5rem;
+}
+#navbar.scrolled {
+  background: rgba(247, 243, 234, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  padding: 0.5rem 0.875rem;
+  border-radius: 50px;
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--green); background: rgba(43,62,27,0.06); }
+
+.nav-cta {
+  background: var(--green) !important;
+  color: var(--cream) !important;
+  padding: 0.5rem 1.25rem !important;
+  font-weight: 500 !important;
+}
+.nav-cta:hover {
+  background: var(--green-mid) !important;
+  color: var(--cream) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(43,62,27,0.2) !important;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--green);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--bg);
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--cream-dark);
+  gap: 0.25rem;
+}
+.mobile-menu.open { display: flex; }
+
+.mob-link {
+  font-size: 1rem;
+  color: var(--text-muted);
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--cream-dark);
+  transition: color 0.2s;
+}
+.mob-link:hover { color: var(--green); }
+.mob-cta {
+  margin-top: 0.5rem;
+  background: var(--green);
+  color: var(--cream) !important;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  text-align: center;
+  font-weight: 500;
+  border: none;
+}
+
+/* ── HERO ────────────────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-warm) 60%, #E8DDBF 100%);
+  padding: 100px 1.5rem 180px;
+}
+
+.hero-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.35;
+}
+.orb1 {
+  width: 600px; height: 600px;
+  top: -180px; right: -100px;
+  background: radial-gradient(circle, #C8A96E55 0%, #8FAD5C33 60%, transparent 100%);
+}
+.orb2 {
+  width: 400px; height: 400px;
+  bottom: -100px; left: -80px;
+  background: radial-gradient(circle, #B8883A33 0%, transparent 70%);
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  position: relative; z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.hero-headline {
+  font-family: 'Cormorant Garant', serif;
+  font-size: clamp(3.2rem, 6vw, 5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--green);
+  margin-bottom: 1.5rem;
+}
+.hero-headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brown);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 420px;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+.tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--green-mid);
+  background: rgba(43, 62, 27, 0.08);
+  border: 1px solid rgba(43, 62, 27, 0.14);
+  padding: 0.35rem 0.875rem;
+  border-radius: 50px;
+}
+
+/* Hero Visual */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bottle-glow {
+  position: absolute;
+  width: 340px; height: 340px;
+  background: radial-gradient(circle, var(--gold-light) 0%, transparent 65%);
+  opacity: 0.28;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 0.28; }
+  50%       { transform: scale(1.1); opacity: 0.38; }
+}
+
+.bottle-wrap {
+  position: relative; z-index: 2;
+  animation: floatBottle 5s ease-in-out infinite;
+  filter: drop-shadow(0 24px 48px rgba(43, 62, 27, 0.22));
+}
+.bottle-img { width: 260px; max-width: 100%; }
+
+@keyframes floatBottle {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+
+/* Hero ingredient highlights */
+.hero-ingredients-highlight {
+  position: absolute;
+  bottom: 40px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 3;
+}
+
+.ing-highlight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 254, 249, 0.95);
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 50px;
+  padding: 0.6rem 1.25rem;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(43, 62, 27, 0.12);
+  animation: slideInRight 0.8s ease-out both;
+}
+
+.ing-highlight:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.ing-highlight:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ing-highlight-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.ing-highlight-text {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+/* Floating badges */
+.float-badge {
+  position: absolute;
+  background: var(--white);
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 16px;
+  padding: 0.6rem 0.9rem;
+  text-align: center;
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.1;
+  box-shadow: 0 4px 20px rgba(43,62,27,0.10);
+  z-index: 3;
+  backdrop-filter: blur(4px);
+}
+.float-badge small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.badge1 { top: 12%; left: -10%; animation: floatBadge 6s 0s ease-in-out infinite; }
+.badge2 { bottom: 20%; right: -8%; animation: floatBadge 6s 1.5s ease-in-out infinite; }
+.badge3 { top: 55%; left: -14%; animation: floatBadge 6s 0.8s ease-in-out infinite; }
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%       { transform: translateY(-8px) rotate(1deg); }
+}
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  z-index: 2;
+}
+.scroll-hint span {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50%       { opacity: 0.4; transform: scaleY(0.7); }
+}
+
+/* ── STAT STRIP ─────────────────────────────────────────────── */
+.stat-strip {
+  background: var(--green);
+  padding: 2.5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.stat-strip::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,0.01) 0px,
+    rgba(255,255,255,0.01) 1px,
+    transparent 1px,
+    transparent 20px
+  );
+}
+
+.stat-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+
+.stat-item {
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.stat-num {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(240, 230, 200, 0.6);
+}
+.stat-divider {
+  width: 1px; height: 60px;
+  background: rgba(255,255,255,0.12);
+  flex-shrink: 0;
+}
+
+/* ── ABOUT ──────────────────────────────────────────────────── */
+.about {
+  padding: 6rem 1.5rem;
+  background: var(--bg);
+}
+.about-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5rem;
+}
+
+.about-img-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.about-bottle {
+  width: 220px;
+  filter: drop-shadow(0 20px 40px rgba(43,62,27,0.18));
+  position: relative; z-index: 2;
+}
+.about-img-deco {
+  position: absolute;
+  width: 300px; height: 300px;
+  background: var(--bg-warm);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.about-body {
+  font-size: 1.025rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.about-pill-row {
+  display: flex; flex-wrap: wrap; gap: 0.625rem;
+  margin-top: 1.5rem;
+}
+.pill {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--brown);
+  background: rgba(122, 72, 40, 0.09);
+  border: 1px solid rgba(122, 72, 40, 0.18);
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+}
+
+/* ── INGREDIENTS ─────────────────────────────────────────────── */
+.ingredients {
+  padding: 6rem 1.5rem;
+  background: var(--bg-warm);
+  position: relative;
+  overflow: hidden;
+}
+.ingredients::before {
+  content: '';
+  position: absolute; top: -50px; right: -50px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--gold)22 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.ingredients-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.ing-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+  border: 1.5px solid var(--cream-dark);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.ing-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-light), var(--gold));
+  transform: scaleX(0);
+  transition: transform var(--transition);
+  transform-origin: left;
+}
+.ing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: transparent;
+}
+.ing-card:hover::before { transform: scaleX(1); }
+
+.ing-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+.ing-emoji.ing-image {
+  font-size: 0;
+}
+.ing-emoji.ing-image img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+.ing-name {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+}
+.ing-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ── BENEFITS ────────────────────────────────────────────────── */
+.benefits {
+  padding: 6rem 1.5rem;
+  background: var(--bg);
+}
+
+.benefits-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.ben-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2rem;
+  border: 1.5px solid var(--cream-dark);
+  transition: var(--transition);
+  position: relative;
+}
+.ben-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.ben-card--featured {
+  background: var(--green);
+  border-color: transparent;
+  color: var(--cream);
+}
+.ben-card--featured .ben-title { color: var(--gold-light); }
+.ben-card--featured .ben-body  { color: rgba(240,230,200,0.75); }
+.ben-card--featured .ben-list li { color: rgba(240,230,200,0.8); }
+.ben-card--featured .ben-list li::before { background: var(--gold-light); }
+
+.ben-icon {
+  font-size: 2rem;
+  margin-bottom: 1.25rem;
+  line-height: 1;
+}
+.ben-title {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+.ben-body {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+.ben-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.ben-list li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding-left: 1.25rem;
+  position: relative;
+}
+.ben-list li::before {
+  content: '';
+  position: absolute; left: 0; top: 8px;
+  width: 6px; height: 6px;
+  background: var(--green-light);
+  border-radius: 50%;
+}
+
+.ben-badge {
+  position: absolute;
+  top: -0.75rem; left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--white);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.875rem;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+/* ── TESTIMONIALS ───────────────────────────────────────────── */
+.testimonials {
+  padding: 6rem 1.5rem;
+  background: var(--bg-warm);
+  overflow: visible;
+}
+
+.testi-track-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.testi-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.testi-card {
+  min-width: calc(33.333% - 1rem);
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  border: 1.5px solid var(--cream-dark);
+  flex-shrink: 0;
+  box-shadow: var(--shadow);
+}
+
+.testi-stars {
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+.testi-quote {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.testi-avatar {
+  width: 42px; height: 42px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+.testi-author strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.testi-author span {
+  font-size: 0.775rem;
+  color: var(--text-light);
+}
+
+.testi-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.testi-arrow {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1.5px solid var(--cream-dark);
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--green);
+  transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.testi-arrow:hover {
+  background: var(--green);
+  color: var(--cream);
+  border-color: var(--green);
+}
+.testi-dots { display: flex; gap: 0.5rem; align-items: center; }
+.testi-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--cream-dark);
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  padding: 0;
+}
+.testi-dot.active { background: var(--green); width: 22px; border-radius: 4px; }
+
+/* ── WHATSAPP SECTION ────────────────────────────────────────── */
+.whatsapp-section {
+  background: var(--green);
+  padding: 5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.wa-deco {
+  position: absolute; top: -80px; right: -80px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(184, 136, 58, 0.12);
+  pointer-events: none;
+}
+
+.wa-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative; z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.wa-inner .section-eyebrow { color: var(--gold-light); }
+
+.wa-heading {
+  font-family: 'Cormorant Garant', serif;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+.wa-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-light);
+}
+
+.wa-body {
+  font-size: 1rem;
+  color: rgba(240, 230, 200, 0.72);
+  line-height: 1.75;
+  max-width: 520px;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #25D366;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 1rem 2.25rem;
+  border-radius: 50px;
+  transition: var(--transition);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  text-decoration: none;
+}
+.wa-btn:hover {
+  background: #1fb85a;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(37, 211, 102, 0.35);
+}
+.wa-btn-small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #25D366;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.65rem 1.5rem;
+  border-radius: 50px;
+  margin-top: 0.75rem;
+  transition: var(--transition);
+  text-decoration: none;
+  width: 100%;
+  justify-content: center;
+}
+.wa-btn-small:hover { background: #1fb85a; transform: translateY(-2px); }
+
+/* ── CONTACT / ORDER ──────────────────────────────────────────  */
+.contact {
+  padding: 6rem 1.5rem;
+  background: var(--bg);
+}
+
+.contact-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+.contact-field label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--white);
+  border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  resize: vertical;
+}
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(43, 62, 27, 0.08);
+}
+.contact-field select { appearance: none; cursor: pointer; }
+.form-note {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+.contact-info-card {
+  background: var(--green);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  color: var(--cream);
+  position: sticky; top: 90px;
+}
+.contact-info-card h3 {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-bottom: 1.25rem;
+}
+.contact-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+.contact-reasons li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: rgba(240,230,200,0.85);
+}
+.cr-icon {
+  width: 20px; height: 20px;
+  background: rgba(184,136,58,0.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  color: var(--gold-light);
+  flex-shrink: 0;
+}
+.contact-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 1.25rem 0;
+}
+.contact-tagline {
+  font-family: 'Cormorant Garant', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(240,230,200,0.6);
+  text-align: center;
+}
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+.footer {
+  background: var(--green);
+  padding: 3.5rem 1.5rem 0;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-logo {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--gold-light);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.footer-tagline {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(240,230,200,0.5);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.1rem;
+}
+.footer-links a {
+  font-size: 0.85rem;
+  color: rgba(240,230,200,0.6);
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold-light); }
+.social-link {
+  font-size: 0.85rem;
+  color: #25D366;
+  font-weight: 500;
+}
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 0;
+  text-align: center;
+}
+.footer-bottom p {
+  font-size: 0.78rem;
+  color: rgba(240,230,200,0.35);
+}
+
+/* ── MODAL ──────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(26, 26, 18, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  animation: modalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes modalIn {
+  from { transform: scale(0.88) translateY(20px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+.modal-icon {
+  width: 56px; height: 56px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  color: var(--cream);
+  margin: 0 auto 1rem;
+}
+.modal-title {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+}
+.modal-body {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.modal-close {
+  background: none;
+  border: 1.5px solid var(--cream-dark);
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  margin-top: 0.75rem;
+  transition: var(--transition);
+}
+.modal-close:hover { border-color: var(--green); color: var(--green); }
+
+/* ── REVEAL ANIMATIONS ──────────────────────────────────────── */
+.reveal, .reveal-right, .reveal-up {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal        { transform: translateX(-40px); }
+.reveal-right  { transform: translateX(40px); }
+.reveal-up     { transform: translateY(30px); }
+
+.reveal.visible,
+.reveal-right.visible,
+.reveal-up.visible {
+  opacity: 1;
+  transform: translate(0);
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-content { gap: 2.5rem; }
+  .bottle-img { width: 220px; }
+  .about-inner { gap: 3rem; }
+  .benefits-grid { gap: 1rem; }
+  .contact-wrap { grid-template-columns: 1fr; }
+  .contact-info-card { position: static; }
+  .testi-card { min-width: calc(50% - 0.75rem); }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 3rem;
+  }
+  .hero-text { order: 1; }
+  .hero-visual { order: 2; }
+  .hero-sub { margin: 0 auto 2rem; }
+  .hero-actions, .hero-tags { justify-content: center; }
+
+  .badge1 { left: -5%; top: 5%; }
+  .badge2 { right: -5%; bottom: 10%; }
+  .badge3 { left: -5%; top: 50%; }
+
+  .about-inner { grid-template-columns: 1fr; text-align: center; }
+  .about-img-col { order: -1; }
+  .about-pill-row { justify-content: center; }
+
+  .benefits-grid { grid-template-columns: 1fr; }
+  .ben-card--featured { order: -1; }
+
+  .stat-inner { justify-content: center; }
+  .stat-divider { display: none; }
+
+  .testi-card { min-width: calc(100% - 0px); }
+
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+
+  .wa-inner { text-align: center; }
+
+  .scroll-hint { display: none; }
+}
+
+@media (max-width: 480px) {
+  .hero-headline { font-size: 2.8rem; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+  .ingredients-grid { grid-template-columns: 1fr; }
+  .float-badge { display: none; }
+}
+
+
+/* ── PRICING ─────────────────────────────────────────────────── */
+.pricing {
+  padding: 6rem 1.5rem;
+  background: var(--bg);
+}
+
+.pricing-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.pricing-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--white);
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+.pricing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.pricing-img-wrap {
+  position: relative;
+  height: 280px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+.pricing-flavour-bg {
+  position: absolute;
+  inset: 0;
+}
+.pricing-bottle {
+  position: relative;
+  z-index: 2;
+  height: 240px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(0,0,0,0.2));
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.pricing-card:hover .pricing-bottle {
+  transform: translateY(-10px) scale(1.04);
+}
+
+.pricing-body {
+  padding: 1.75rem;
+}
+
+.pricing-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(184, 136, 58, 0.1);
+  border: 1px solid rgba(184, 136, 58, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  margin-bottom: 0.875rem;
+}
+.pricing-tag--new {
+  color: var(--brown);
+  background: rgba(122, 72, 40, 0.1);
+  border-color: rgba(122, 72, 40, 0.2);
+}
+
+.pricing-name {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 0.625rem;
+  line-height: 1.2;
+}
+.pricing-card--dark .pricing-name {
+  color: var(--brown);
+}
+
+.pricing-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 1.1rem;
+}
+
+.pricing-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+.pricing-ingredients span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--bg-warm);
+  border: 1px solid var(--cream-dark);
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+}
+
+.pricing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--cream-dark);
+}
+
+.pricing-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+.price-amount {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1;
+}
+.price-unit {
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+@media (max-width: 640px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-img-wrap { height: 220px; }
+}
+
+.hero-bg-panel {
+  position: absolute;
+  top: -20px; right: -10px;
+  width: 90%; height: 80%;
+  background: var(--bg-warm);
+  border-radius: 28px;
+  z-index: 0;
+}
+
+.hero-nutrition-strip {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 18px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  z-index: 4;
+  box-shadow: var(--shadow);
+  width: 90%;
+  max-width: 600px;
+}
+
+.hn-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  flex: 1;
+}
+.hn-val {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1;
+}
+.hn-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.hn-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--cream-dark);
+  flex-shrink: 0;
+}
